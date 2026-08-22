@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips & Profile | WanderLuxe AI Travel Super App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-mark"><i class="fa-solid fa-compass"></i></span>
+                <span class="logo-text">Wander<span>Luxe</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">← Back to Main Portal</a>
+                <a href="index.html#ai-planner">AI Planner</a>
+                <a href="index.html#trip-rescue">Smart Rescue</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 60px 24px;">
+        <div class="grid grid-3" style="grid-template-columns: 1fr 2fr;">
+            <!-- Profile Card -->
+            <div class="card" style="padding: 28px; text-align:center;">
+                <img id="user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 16px;">
+                <h3 id="user-name">Traveler User</h3>
+                <p id="user-email" style="color:var(--text-muted); font-size:0.875rem; margin-bottom:16px;">user@wanderluxe.com</p>
+
+                <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md); text-align:left; margin-bottom:20px;">
+                    <div style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">KYC Verification Status</div>
+                    <div id="kyc-badge" style="font-weight:800; font-size:1.1rem; color:var(--accent-gold); margin-top:4px;">UNDER REVIEW</div>
+                </div>
+
+                <!-- KYC Verification Upload Form -->
+                <div style="text-align:left; border-top:1px solid var(--border-color); padding-top:16px;">
+                    <h4 style="margin-bottom:12px;"><i class="fa-solid fa-id-card"></i> Submit KYC Verification</h4>
+                    <form id="kyc-form">
+                        <div class="form-group" style="margin-bottom:12px;">
+                            <label>Document Type</label>
+                            <select id="kyc-type">
+                                <option value="Driving License">Driving License (For Bike/Car Rentals)</option>
+                                <option value="Aadhaar Card">Aadhaar Card</option>
+                                <option value="Passport">Passport</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>Document Number</label>
+                            <input type="text" id="kyc-num" placeholder="DL-IN-2026-889900" required>
+                        </div>
+                        <button type="submit" class="btn btn-outline btn-full"><i class="fa-solid fa-paper-plane"></i> Submit KYC</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Booked Trips List -->
+            <div>
+                <h2 style="font-family:var(--font-heading); margin-bottom:20px;"><i class="fa-solid fa-suitcase text-accent"></i> My Booked Trips & Reservations</h2>
+                <div id="my-trips-list" style="display:flex; flex-direction:column; gap:16px;">
+                    <!-- Injected via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!store.user) {
+                alert('Please login to view your profile and trips.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('user-name').textContent = store.user.fullName;
+            document.getElementById('user-email').textContent = store.user.email;
+            if (store.user.profilePhoto) document.getElementById('user-avatar').src = store.user.profilePhoto;
+
+            try {
+                const profileRes = await APIClient.getProfile();
+                document.getElementById('kyc-badge').textContent = profileRes.stats.verificationStatus;
+            } catch(e) {}
+
+            try {
+                const tripsRes = await APIClient.getMyTrips();
+                const list = document.getElementById('my-trips-list');
+                if (tripsRes.data && tripsRes.data.length > 0) {
+                    list.innerHTML = tripsRes.data.map(t => `
+                        <div class="card" style="padding:20px; border-left:4px solid #10B981;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight:700; color:var(--accent);">${t.category}</span>
+                                <span style="background:#DCFCE7; color:#166534; padding:2px 8px; border-radius:var(--radius-sm); font-size:0.75rem; font-weight:700;">${t.status}</span>
+                            </div>
+                            <h3 style="font-size:1.2rem; margin:8px 0;">${t.title}</h3>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">Ref ID: ${t.referenceId} • Date: ${new Date(t.bookingDate).toLocaleDateString()}</div>
+                            <div style="font-size:1.3rem; font-weight:800; color:var(--primary); margin-top:8px;">${store.formatPrice(t.totalAmountINR)}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    list.innerHTML = `<p style="color:var(--text-muted);">No bookings found yet. Explore packages or use the AI planner to make your first booking!</p>`;
+                }
+            } catch(e) {}
+
+            document.getElementById('kyc-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const type = document.getElementById('kyc-type').value;
+                const num = document.getElementById('kyc-num').value;
+                try {
+                    const res = await APIClient.submitVerification({ documentType: type, documentNumber: num });
+                    alert(res.message);
+                    document.getElementById('kyc-badge').textContent = 'UNDER_REVIEW';
+                } catch(err) {
+                    alert('Submission failed: ' + err.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

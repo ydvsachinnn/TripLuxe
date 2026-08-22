@@ -1,0 +1,16 @@
+{
+  "name": "wanderluxe-travel-superapp-server",
+  "version": "1.0.0",
+  "description": "Node.js REST API server for WanderLuxe AI Travel Super App",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

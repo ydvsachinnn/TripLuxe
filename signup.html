@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | WanderLuxe AI Travel Super App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--bg-alt); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;">
+    <div class="card" style="width:100%; max-width:480px; padding:36px; box-shadow:var(--shadow-xl);">
+        <div class="text-center" style="margin-bottom:24px;">
+            <a href="index.html" class="logo" style="justify-content:center; margin-bottom:12px;">
+                <span class="logo-mark"><i class="fa-solid fa-compass"></i></span>
+                <span class="logo-text">Wander<span>Luxe</span></span>
+            </a>
+            <h2>Create Account</h2>
+            <p style="color:var(--text-muted); font-size:0.875rem;">Register as Traveler, Hotel Partner, or Rental Vendor.</p>
+        </div>
+
+        <form id="signup-form">
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Full Name / Business Name</label>
+                <input type="text" id="reg-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Email Address</label>
+                <input type="email" id="reg-email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Phone Number</label>
+                <input type="text" id="reg-phone" placeholder="+91 9876543210" required>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Account Role</label>
+                <select id="reg-role" required>
+                    <option value="USER" selected>Traveler (User)</option>
+                    <option value="HOTEL_PARTNER">Hotel Partner</option>
+                    <option value="RESTAURANT_PARTNER">Restaurant Partner</option>
+                    <option value="RENTAL_PARTNER">Rental Vehicle Vendor</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:24px;">
+                <label>Password</label>
+                <input type="password" id="reg-pass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+        </form>
+
+        <div style="margin-top:24px; text-align:center; border-top:1px solid var(--border-color); padding-top:16px; font-size:0.875rem;">
+            Already registered? <a href="login.html" style="color:var(--accent); font-weight:700;">Login here</a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const role = document.getElementById('reg-role').value;
+            const password = document.getElementById('reg-pass').value;
+
+            try {
+                const res = await APIClient.signup({ fullName, email, phone, role, password });
+                store.setUser(res.user, res.token);
+                alert('Account created successfully!');
+                window.location.href = 'index.html';
+            } catch(err) {
+                alert('Signup failed: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>

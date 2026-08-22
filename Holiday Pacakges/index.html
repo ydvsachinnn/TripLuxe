@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Packages Module | WanderLuxe CSE-326</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark"><i class="fa-solid fa-compass"></i></span>
+                <span class="logo-text">Wander<span>Luxe</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">← Back to Main Portal</a>
+                <a href="../Meals/index.html">Meals Module</a>
+                <a href="../Service/index.html">Service Module</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 60px 24px;">
+        <div class="section-header text-center">
+            <span class="sub-title"><i class="fa-solid fa-suitcase"></i> Module 1</span>
+            <h1 class="section-title">Exclusive Holiday Packages</h1>
+            <p class="section-desc">Explore handpicked global vacations, luxury villas, and guided tours.</p>
+        </div>
+
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">All Packages</button>
+            <button class="filter-btn" data-filter="beach">Beach & Tropical</button>
+            <button class="filter-btn" data-filter="mountain">Alpine & Snow</button>
+            <button class="filter-btn" data-filter="cultural">Cultural & Historic</button>
+            <button class="filter-btn" data-filter="honeymoon">Honeymoon Specials</button>
+        </div>
+
+        <div class="grid grid-3" id="packages-grid"></div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-backdrop" id="package-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="../js/app.js"></script>
+</body>
+</html>

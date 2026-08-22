@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor & Partner Portal | WanderLuxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--bg-main);">
+    <header class="main-header" style="background:var(--primary); color:#fff;">
+        <div class="container nav-container">
+            <a href="index.html" class="logo logo-light">
+                <span class="logo-mark"><i class="fa-solid fa-handshake"></i></span>
+                <span class="logo-text">Partner<span>Portal</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" style="color:#fff;">← Main Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding:40px 24px;">
+        <h1 style="font-family:var(--font-heading); margin-bottom:24px;">Partner Inventory & Reservation Management</h1>
+
+        <div class="card" style="padding:28px; margin-bottom:32px;">
+            <h3 style="margin-bottom:16px;"><i class="fa-solid fa-boxes-stacked text-accent"></i> Your Registered Listings</h3>
+            <div id="partner-inventory-list" style="display:flex; flex-direction:column; gap:16px;">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!store.user || (!store.user.role.includes('PARTNER') && store.user.role !== 'ADMIN')) {
+                alert('Access Restricted: Hotel, Restaurant, or Rental Partner role required.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const res = await APIClient.getPartnerInventory();
+                const list = document.getElementById('partner-inventory-list');
+                const inv = res.inventory;
+
+                let html = '';
+                if (inv.hotels && inv.hotels.length > 0) {
+                    html += inv.hotels.map(h => `
+                        <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md);">
+                            <strong>🏨 Hotel Listing: ${h.name}</strong>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">${h.address} • Base Price: ₹${h.pricePerNightINR}/night</p>
+                        </div>
+                    `).join('');
+                }
+                if (inv.vehicles && inv.vehicles.length > 0) {
+                    html += inv.vehicles.map(v => `
+                        <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md);">
+                            <strong>🏍️ Vehicle Listing: ${v.brand} ${v.model} (${v.type})</strong>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">Rate: ₹${v.pricePerDayINR}/day • Deposit: ₹${v.depositINR}</p>
+                        </div>
+                    `).join('');
+                }
+
+                if (!html) {
+                    list.innerHTML = `<p style="color:var(--text-muted);">Your partner inventory is active and synced with the main AI Search Engine.</p>`;
+                } else {
+                    list.innerHTML = html;
+                }
+            } catch(err) {
+                alert('Inventory fetch error: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>

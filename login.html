@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TripLuxe AI Travel Super App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--bg-alt); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;">
+    <div class="card" style="width:100%; max-width:440px; padding:36px; box-shadow:var(--shadow-xl);">
+        <div class="text-center" style="margin-bottom:24px;">
+            <a href="index.html" class="logo" style="justify-content:center; margin-bottom:12px;">
+                <span class="logo-mark"><i class="fa-solid fa-compass"></i></span>
+                <span class="logo-text">Trip<span>Luxe</span></span>
+            </a>
+            <h2>Welcome Back</h2>
+            <p style="color:var(--text-muted); font-size:0.875rem;">Login to manage trips, bookings & AI preferences.</p>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Email Address</label>
+                <input type="email" id="login-email" value="user@tripluxe.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom:24px;">
+                <label>Password</label>
+                <input type="password" id="login-pass" value="password123" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-right-to-bracket"></i> Login to Account</button>
+        </form>
+
+        <div style="margin-top:20px; text-align:center; font-size:0.85rem; color:var(--text-muted);">
+            Demo Quick Accounts:
+            <div style="display:flex; flex-direction:column; gap:4px; margin-top:8px;">
+                <a href="#" class="demo-acc" data-email="user@tripluxe.com" data-pass="password123"><u>Traveler User</u> (user@tripluxe.com)</a>
+                <a href="#" class="demo-acc" data-email="admin@tripluxe.com" data-pass="admin123"><u>System Admin</u> (admin@tripluxe.com)</a>
+                <a href="#" class="demo-acc" data-email="hotel@tripluxe.com" data-pass="partner123"><u>Hotel Partner</u> (hotel@tripluxe.com)</a>
+            </div>
+        </div>
+
+        <div style="margin-top:24px; text-align:center; border-top:1px solid var(--border-color); padding-top:16px; font-size:0.875rem;">
+            Don't have an account? <a href="signup.html" style="color:var(--accent); font-weight:700;">Sign up here</a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.querySelectorAll('.demo-acc').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('login-email').value = e.currentTarget.dataset.email;
+                document.getElementById('login-pass').value = e.currentTarget.dataset.pass;
+            });
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-pass').value;
+            try {
+                const res = await APIClient.login(email, password);
+                store.setUser(res.user, res.token);
+                alert(`Welcome back, ${res.user.fullName}!`);
+                if (res.user.role === 'ADMIN') window.location.href = 'admin.html';
+                else if (res.user.role.includes('PARTNER')) window.location.href = 'partner.html';
+                else window.location.href = 'index.html';
+            } catch(err) {
+                alert('Login failed: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>

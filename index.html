@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripLuxe | Order Food on Train & IRCTC E-Catering Engine</title>
+    <meta name="description" content="Order hygienic food on train delivered directly to your berth/seat via PNR. Deluxe Veg Thali, Non-Veg Thali, Jain Satvik Food, South Indian Dosa & Hyderabadi Biryani.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <span><i class="fa-solid fa-utensils text-accent"></i> TripLuxe On-Train Food Delivery & IRCTC E-Catering</span>
+                <span><i class="fa-solid fa-clock"></i> 24/7 Live Seat & Pantry Order Engine</span>
+            </div>
+            <div class="top-actions">
+                <div class="currency-selector">
+                    <i class="fa-solid fa-globe"></i>
+                    <select id="currency-select">
+                        <option value="INR" selected>INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                    </select>
+                </div>
+                <div id="user-auth-slot">
+                    <a href="login.html" class="btn-text" style="color:#fff;"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a>
+                </div>
+                <button class="btn-text" id="open-cart-btn" style="color:#fff;">
+                    <i class="fa-solid fa-bag-shopping text-accent"></i> Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-mark"><i class="fa-solid fa-utensils"></i></span>
+                <span class="logo-text">Trip<span>Luxe</span></span>
+            </a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#train-food" class="nav-link active"><i class="fa-solid fa-utensils text-accent"></i> Food on Train</a>
+                <a href="#hotel-discovery" class="nav-link"><i class="fa-solid fa-hotel text-accent"></i> Find Hotels</a>
+                <a href="#train-booking" class="nav-link"><i class="fa-solid fa-train text-accent"></i> Train Booking</a>
+                <a href="#pnr-checker" class="nav-link"><i class="fa-solid fa-ticket text-accent"></i> PNR Status</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#train-food" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Order Food</a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: ON-TRAIN FOOD ORDER HERO CARD -->
+    <section class="hero-section" id="hero" style="padding: 100px 0 80px;">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-utensils"></i> IRCTC E-Catering • Hygienic Food Delivered at Seat
+            </div>
+            <h1 class="hero-title" style="font-size:3.2rem;">Order Fresh Food Directly to Your Train Seat</h1>
+            <p class="hero-subtitle">Enter your 10-digit PNR number or Train Number to view top restaurants & order Deluxe Thalis, Biryani, Jain Meals & South Indian combos delivered at upcoming stations.</p>
+            
+            <!-- Food Order Search Box -->
+            <div class="hero-search-box" style="max-width:1040px;">
+                <form class="search-form active" id="food-pnr-form" style="grid-template-columns: 3fr 3fr auto;">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-ticket"></i> Enter 10-Digit PNR Number</label>
+                        <input type="text" id="food-pnr-input" placeholder="e.g. 2415889910" value="2415889910" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-map-pin"></i> Select Delivery Station</label>
+                        <select id="food-station-select">
+                            <option value="Kanpur Central (CNB)" selected>Kanpur Central (CNB) - Arr 08:30 PM</option>
+                            <option value="Agra Cantt (AGC)">Agra Cantt (AGC) - Arr 06:15 PM</option>
+                            <option value="Varanasi Junction (BSB)">Varanasi Junction (BSB) - Arr 02:00 PM</option>
+                            <option value="Bhopal Junction (BHO)">Bhopal Junction (BHO) - Arr 11:45 PM</option>
+                            <option value="Surat (ST)">Surat (ST) - Arr 04:20 AM</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-utensils"></i> View Train Menu</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: IRCTC E-CATERING MENU GRID -->
+    <section class="section-padding" id="train-food">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-utensils"></i> Rail Pantry Menu</span>
+                <h2 class="section-title">Hygienic On-Train Meals Menu</h2>
+                <p class="section-desc">Sealed in leak-proof thermal containers and delivered right to your seat with delivery OTP verification.</p>
+            </div>
+
+            <div class="grid grid-3" id="food-menu-grid">
+                <!-- Dynamically populated food cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HOTEL DISCOVERY BY STATE & DISTRICT -->
+    <section class="section-padding bg-alt" id="hotel-discovery">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-hotel"></i> District Hotels</span>
+                <h2 class="section-title" id="hotel-results-title">Available Hotels in Agra, Uttar Pradesh</h2>
+                <p class="section-desc">Filter by State & District to find hotels ranked by AI Recommendation Score.</p>
+            </div>
+
+            <div class="hero-search-box" style="max-width:1080px; background:#fff; border:1px solid var(--border-color); margin-bottom:32px;">
+                <form class="search-form active" id="hotel-search-form" style="grid-template-columns: 3fr 3fr auto;">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-map-location-dot"></i> State</label>
+                        <select id="hotel-state-select">
+                            <option value="Uttar Pradesh" selected>Uttar Pradesh (75 Districts)</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-city"></i> District</label>
+                        <select id="hotel-district-select">
+                            <option value="Agra" selected>Agra</option>
+                            <option value="Varanasi">Varanasi</option>
+                            <option value="Lucknow">Lucknow</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search Hotels</button>
+                </form>
+            </div>
+
+            <div class="grid grid-3" id="hotels-grid">
+                <!-- Dynamically rendered hotel cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TRAIN TICKET BOOKING & PNR STATUS -->
+    <section class="section-padding" id="train-booking">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-train"></i> Train Booking</span>
+                <h2 class="section-title">Train Search & PNR Checker</h2>
+                <p class="section-desc">Check live seat availability, waiting list status, and 10-digit PNR status predictor.</p>
+            </div>
+
+            <div class="calc-card" style="max-width:600px; margin:0 auto;">
+                <h3><i class="fa-solid fa-ticket"></i> PNR Status Checker</h3>
+                <form id="pnr-check-form">
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>10-Digit PNR Number</label>
+                        <input type="text" id="input-pnr" placeholder="e.g. 2415889910" value="2415889910" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-ticket"></i> Check PNR Status</button>
+                </form>
+                <div id="pnr-output-box" style="margin-top:20px; display:none; background:var(--bg-main); padding:16px; border-radius:var(--radius-md); border-left:4px solid var(--accent);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo logo-light">
+                    <span class="logo-mark"><i class="fa-solid fa-utensils"></i></span>
+                    <span class="logo-text">Trip<span>Luxe</span></span>
+                </a>
+                <p class="footer-desc">On-Train Food Delivery Engine & IRCTC E-Catering Super App.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <p>pantry@tripluxe.com</p>
+                <p>+91 1800 111 222</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Food Order Modal -->
+    <div class="modal-backdrop" id="food-order-modal">
+        <div class="modal-card" style="max-width:540px;">
+            <button class="modal-close" id="food-modal-close-btn">&times;</button>
+            <h3 style="margin-bottom:8px;"><i class="fa-solid fa-utensils text-accent"></i> Order Food on Train</h3>
+            <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:20px;" id="food-modal-title">Deluxe Royal Veg Thali</p>
+            
+            <form id="food-order-submit-form">
+                <input type="hidden" id="food-item-name">
+                <input type="hidden" id="food-item-price">
+
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>10-Digit PNR Number</label>
+                    <input type="text" id="food-modal-pnr" value="2415889910" required>
+                </div>
+                <div class="form-row" style="margin-bottom:12px;">
+                    <div class="form-group">
+                        <label>Coach & Seat Number</label>
+                        <input type="text" id="food-modal-seat" placeholder="e.g. Coach B4, Seat 32" value="Coach B4 / Seat 32" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Station</label>
+                        <select id="food-modal-station">
+                            <option value="Kanpur Central (CNB)" selected>Kanpur Central (CNB)</option>
+                            <option value="Agra Cantt (AGC)">Agra Cantt (AGC)</option>
+                            <option value="Varanasi Junction (BSB)">Varanasi Junction (BSB)</option>
+                            <option value="Bhopal Junction (BHO)">Bhopal Junction (BHO)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:20px;">
+                    <label>Passenger Name & Phone</label>
+                    <input type="text" id="food-modal-name" value="Nitin Yadav (+919876543210)" required>
+                </div>
+
+                <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Total Bill Amount:</span>
+                    <strong id="food-modal-fare" style="font-size:1.5rem; color:var(--accent);">₹180</strong>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-bolt"></i> Confirm Food Delivery Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Food Order Receipt Modal -->
+    <div class="modal-backdrop" id="food-receipt-modal">
+        <div class="modal-card" style="max-width:540px; background:#fff;">
+            <button class="modal-close" id="food-receipt-close-btn">&times;</button>
+            <div id="food-receipt-content"></div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Selected Items</h3>
+            <button class="close-cart" id="close-cart-btn">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-body"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total Amount:</span>
+                <strong id="cart-subtotal">₹0</strong>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkout-btn"><i class="fa-solid fa-credit-card"></i> Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript Bundle -->
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Admin Command Center | WanderLuxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--bg-main);">
+    <header class="main-header" style="background:var(--primary); color:#fff;">
+        <div class="container nav-container">
+            <a href="index.html" class="logo logo-light">
+                <span class="logo-mark"><i class="fa-solid fa-user-shield"></i></span>
+                <span class="logo-text">System<span>Admin</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" style="color:#fff;">← Main Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding:40px 24px;">
+        <h1 style="font-family:var(--font-heading); margin-bottom:24px;">Platform Analytics & Verification Approvals</h1>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-4" style="margin-bottom:40px;">
+            <div class="card" style="padding:24px; text-align:center; background:var(--primary); color:#fff;">
+                <div style="font-size:2rem; font-weight:800;" id="metric-users">0</div>
+                <div style="font-size:0.875rem; color:#94A3B8;">Total Users</div>
+            </div>
+            <div class="card" style="padding:24px; text-align:center; background:var(--accent); color:#fff;">
+                <div style="font-size:2rem; font-weight:800;" id="metric-bookings">0</div>
+                <div style="font-size:0.875rem; color:#FEE2E2;">Total Bookings</div>
+            </div>
+            <div class="card" style="padding:24px; text-align:center; background:var(--secondary); color:#fff;">
+                <div style="font-size:2rem; font-weight:800;" id="metric-revenue">₹0</div>
+                <div style="font-size:0.875rem; color:#CCFBF1;">Total Revenue</div>
+            </div>
+            <div class="card" style="padding:24px; text-align:center; background:var(--accent-gold); color:#fff;">
+                <div style="font-size:2rem; font-weight:800;" id="metric-verifications">0</div>
+                <div style="font-size:0.875rem; color:#FEF3C7;">Pending Verifications</div>
+            </div>
+        </div>
+
+        <!-- Pending Verifications Table -->
+        <div class="card" style="padding:28px;">
+            <h3 style="margin-bottom:16px;"><i class="fa-solid fa-id-card text-accent"></i> Pending Identity & Rental KYC Verifications</h3>
+            <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem;">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border-color); color:var(--text-muted);">
+                        <th style="padding:12px;">User Name</th>
+                        <th style="padding:12px;">Document Type</th>
+                        <th style="padding:12px;">Document Number</th>
+                        <th style="padding:12px;">Status</th>
+                        <th style="padding:12px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="verifications-tbody">
+                    <!-- Dynamically populated -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!store.user || store.user.role !== 'ADMIN') {
+                alert('Access Restricted: System Admin role required.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const statsRes = await APIClient.getAdminStats();
+                const m = statsRes.metrics;
+                document.getElementById('metric-users').textContent = m.totalUsers;
+                document.getElementById('metric-bookings').textContent = m.totalBookings;
+                document.getElementById('metric-revenue').textContent = store.formatPrice(m.totalRevenueINR);
+                document.getElementById('metric-verifications').textContent = m.pendingVerifications;
+
+                const tbody = document.getElementById('verifications-tbody');
+                if (statsRes.recentVerifications && statsRes.recentVerifications.length > 0) {
+                    tbody.innerHTML = statsRes.recentVerifications.map(v => `
+                        <tr style="border-bottom:1px solid var(--border-color);">
+                            <td style="padding:12px; font-weight:700;">${v.userName || 'User'}</td>
+                            <td style="padding:12px;">${v.documentType}</td>
+                            <td style="padding:12px;">${v.documentNumber}</td>
+                            <td style="padding:12px;"><span style="background:#FEF3C7; color:#92400E; padding:2px 8px; border-radius:4px; font-weight:700;">${v.status}</span></td>
+                            <td style="padding:12px;">
+                                <button class="btn btn-primary btn-sm btn-approve" data-id="${v.id}" style="padding:4px 12px; font-size:0.8rem;">Approve</button>
+                            </td>
+                        </tr>
+                    `).join('');
+
+                    document.querySelectorAll('.btn-approve').forEach(b => {
+                        b.addEventListener('click', async (e) => {
+                            const id = e.currentTarget.dataset.id;
+                            await APIClient.approveVerification(id, 'VERIFIED');
+                            alert('Verification status updated to VERIFIED!');
+                            window.location.reload();
+                        });
+                    });
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="5" style="padding:20px; text-align:center; color:var(--text-muted);">No pending verifications.</td></tr>`;
+                }
+            } catch(err) {
+                alert('Admin stats error: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>
