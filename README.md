@@ -1,17 +1,16 @@
-# TripLuxe – Railway Services & Travelling Platform
+# RailEase – Railway Services and Travelling based Platform
 
-> An easy-to-use platform where users can search & book train tickets, order meals on train, and discover hotels & destination packages across India.
+> An easy-to-use platform where people can book tickets, order meals, and purchase destination holiday packages.
 
-## 📌 Project Highlights
+## 📌 Project Overview
 
-- **Train Ticket Booking & Schedule Viewing**: Search trains by source & destination station, view date-based schedules, seat availability (`AVAILABLE`, `RAC`, `GNWL/WL`), class fares, berth & meal preferences, and generate official 10-digit PNR tickets.
-- **On-Train Meal Ordering**: Order hygienic meals (Deluxe Thalis, Biryani, Jain Satvik, Dosa) delivered directly to train seats with station-wise delivery and 4-digit OTP verification.
-- **Destination & Hotel Discovery**: Explore hotels and destination packages across all 28 States, 8 Union Territories, and all 75 districts of Uttar Pradesh.
-- **PNR Checker & Reliable Scenarios**: Tested with sample routes and travel scenarios to ensure real-time 10-digit PNR status tracking and AI confirmation predictions.
+- **Built an easy-to-use platform** where people can book tickets, order meals, and purchase destination holiday packages.
+- **Implemented features** such as train search by source & destination, date-based schedule viewing, and basic fare details to simplify trip planning for users.
+- **Tested the platform** with multiple sample routes and travel scenarios to ensure reliable search results and smooth user experience.
 
 ## 🛠️ Tech Stack
 
-**Tech**: HTML, CSS, JavaScript, Node.js, Express.js, REST API, Git, Persistent JSON ORM.
+**Tech**: HTML, CSS, JavaScript, Node.js, Express.js, REST API, Git.
 
 ## 🚀 How to Run Locally
 
