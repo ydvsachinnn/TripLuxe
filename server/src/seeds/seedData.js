@@ -3,7 +3,7 @@ module.exports = {
     {
       id: 'usr-1',
       fullName: 'Demo Traveler',
-      email: 'user@tripluxe.com',
+      email: 'user@railease.com',
       passwordHash: 'password123',
       phone: '+919876543210',
       role: 'USER',
@@ -14,7 +14,7 @@ module.exports = {
     {
       id: 'usr-admin',
       fullName: 'System Administrator',
-      email: 'admin@tripluxe.com',
+      email: 'admin@railease.com',
       passwordHash: 'admin123',
       phone: '+919999999999',
       role: 'ADMIN',
@@ -60,46 +60,9 @@ module.exports = {
       description: 'No Onion No Garlic Shuddh Satvik Paneer Curry, Yellow Dal, Phulkas, Rice & Curd.',
       image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
       isPopular: false
-    },
-    {
-      id: 'food-4',
-      name: 'South Indian Dosa & Idli Combo',
-      category: 'South Indian',
-      diet: 'VEG',
-      priceINR: 140,
-      rating: 4.78,
-      prepTime: '15 mins',
-      description: 'Crispy Butter Masala Dosa, 2 Steamed Idlis, Medu Vada served with Hot Sambar & Coconut Chutney.',
-      image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
-      isPopular: true
-    },
-    {
-      id: 'food-5',
-      name: 'Hyderabadi Dum Chicken Biryani',
-      category: 'Biryani Special',
-      diet: 'NON_VEG',
-      priceINR: 240,
-      rating: 4.95,
-      prepTime: '25 mins',
-      description: 'Aromatic Long Grain Dum Biryani packed in sealed hot handi with Mirchi Ka Salan & Mirchi Raita.',
-      image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
-      isPopular: true
-    },
-    {
-      id: 'food-6',
-      name: 'Punjabi Chole Bhature Combo',
-      category: 'Snacks',
-      diet: 'VEG',
-      priceINR: 120,
-      rating: 4.8,
-      prepTime: '15 mins',
-      description: '2 Fluffy Fried Bhaturas served with Spicy Amritsari Chole, Fried Green Chilli & Onions.',
-      image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80',
-      isPopular: false
     }
   ],
 
-  // ALL 28 STATES & 8 UNION TERRITORIES OF INDIA
   states: [
     {
       name: 'Uttar Pradesh',

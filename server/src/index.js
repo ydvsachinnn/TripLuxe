@@ -35,7 +35,7 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log(`=======================================================`);
-  console.log(`🚀 WanderLuxe AI Travel Super App Server Running!`);
+  console.log(`🚀 RailEase – Railway Services & Travelling Platform Running!`);
   console.log(`🌐 URL: http://localhost:${PORT}`);
   console.log(`📡 REST API Endpoint: http://localhost:${PORT}/api`);
   console.log(`=======================================================`);

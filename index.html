@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TripLuxe | Order Food on Train & IRCTC E-Catering Engine</title>
-    <meta name="description" content="Order hygienic food on train delivered directly to your berth/seat via PNR. Deluxe Veg Thali, Non-Veg Thali, Jain Satvik Food, South Indian Dosa & Hyderabadi Biryani.">
+    <title>RailEase – Railway Services & Travelling Platform</title>
+    <meta name="description" content="RailEase: An easy-to-use platform where people can book train tickets, order meals on train, and purchase destination holiday packages across India.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +19,8 @@
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-info">
-                <span><i class="fa-solid fa-utensils text-accent"></i> TripLuxe On-Train Food Delivery & IRCTC E-Catering</span>
-                <span><i class="fa-solid fa-clock"></i> 24/7 Live Seat & Pantry Order Engine</span>
+                <span><i class="fa-solid fa-train text-accent"></i> RailEase – Railway Services & Travelling Platform</span>
+                <span><i class="fa-solid fa-clock"></i> Book Tickets, Order Meals & Holiday Packages</span>
             </div>
             <div class="top-actions">
                 <div class="currency-selector">
@@ -44,19 +44,21 @@
     <header class="main-header" id="header">
         <div class="container nav-container">
             <a href="index.html" class="logo">
-                <span class="logo-mark"><i class="fa-solid fa-utensils"></i></span>
-                <span class="logo-text">Trip<span>Luxe</span></span>
+                <span class="logo-mark"><i class="fa-solid fa-train"></i></span>
+                <span class="logo-text">Rail<span>Ease</span></span>
             </a>
             
             <nav class="nav-links" id="nav-links">
-                <a href="#train-food" class="nav-link active"><i class="fa-solid fa-utensils text-accent"></i> Food on Train</a>
+                <a href="#train-booking" class="nav-link active"><i class="fa-solid fa-train text-accent"></i> Book Train Tickets</a>
+                <a href="#train-food" class="nav-link"><i class="fa-solid fa-utensils text-accent"></i> Order Meals</a>
+                <a href="#holiday-packages" class="nav-link"><i class="fa-solid fa-suitcase-rolling text-accent"></i> Holiday Packages</a>
                 <a href="#hotel-discovery" class="nav-link"><i class="fa-solid fa-hotel text-accent"></i> Find Hotels</a>
-                <a href="#train-booking" class="nav-link"><i class="fa-solid fa-train text-accent"></i> Train Booking</a>
                 <a href="#pnr-checker" class="nav-link"><i class="fa-solid fa-ticket text-accent"></i> PNR Status</a>
+                <a href="my-trips.html" class="nav-link">My Bookings</a>
             </nav>
 
             <div class="nav-actions">
-                <a href="#train-food" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Order Food</a>
+                <a href="#train-booking" class="btn btn-primary"><i class="fa-solid fa-train"></i> Search Trains</a>
                 <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -64,48 +66,89 @@
         </div>
     </header>
 
-    <!-- SECTION 1: ON-TRAIN FOOD ORDER HERO CARD -->
+    <!-- Hero Train & Travel Search Section -->
     <section class="hero-section" id="hero" style="padding: 100px 0 80px;">
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-badge">
-                <i class="fa-solid fa-utensils"></i> IRCTC E-Catering • Hygienic Food Delivered at Seat
+                <i class="fa-solid fa-train"></i> RailEase • Railway Services & Travelling Platform
             </div>
-            <h1 class="hero-title" style="font-size:3.2rem;">Order Fresh Food Directly to Your Train Seat</h1>
-            <p class="hero-subtitle">Enter your 10-digit PNR number or Train Number to view top restaurants & order Deluxe Thalis, Biryani, Jain Meals & South Indian combos delivered at upcoming stations.</p>
+            <h1 class="hero-title" style="font-size:3.2rem;">Book Tickets, Order Meals & Explore Holiday Packages</h1>
+            <p class="hero-subtitle">Search trains by source & destination, view date-based schedules, check seat availability & fares, order hygienic food to your seat, and book destination packages across India.</p>
             
-            <!-- Food Order Search Box -->
-            <div class="hero-search-box" style="max-width:1040px;">
-                <form class="search-form active" id="food-pnr-form" style="grid-template-columns: 3fr 3fr auto;">
+            <!-- Train Search Form -->
+            <div class="hero-search-box" style="max-width:1160px;">
+                <form class="search-form active" id="train-search-form" style="grid-template-columns: 2.5fr 2.5fr 1.5fr 1.5fr auto;">
                     <div class="form-group">
-                        <label><i class="fa-solid fa-ticket"></i> Enter 10-Digit PNR Number</label>
-                        <input type="text" id="food-pnr-input" placeholder="e.g. 2415889910" value="2415889910" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label><i class="fa-solid fa-map-pin"></i> Select Delivery Station</label>
-                        <select id="food-station-select">
-                            <option value="Kanpur Central (CNB)" selected>Kanpur Central (CNB) - Arr 08:30 PM</option>
-                            <option value="Agra Cantt (AGC)">Agra Cantt (AGC) - Arr 06:15 PM</option>
-                            <option value="Varanasi Junction (BSB)">Varanasi Junction (BSB) - Arr 02:00 PM</option>
-                            <option value="Bhopal Junction (BHO)">Bhopal Junction (BHO) - Arr 11:45 PM</option>
-                            <option value="Surat (ST)">Surat (ST) - Arr 04:20 AM</option>
+                        <label><i class="fa-solid fa-train-subway"></i> From Station (Source)</label>
+                        <select id="station-from" required>
+                            <option value="NDLS" selected>NDLS - New Delhi Railway Station</option>
+                            <option value="MMCT">MMCT - Mumbai Central Railway Station</option>
+                            <option value="HWH">HWH - Howrah Junction (Kolkata)</option>
+                            <option value="MAS">MAS - MGR Chennai Central</option>
+                            <option value="SBC">SBC - KSR Bengaluru City Junction</option>
+                            <option value="BSB">BSB - Varanasi Junction / Cantt</option>
+                            <option value="LKO">LKO - Lucknow Charbagh Station</option>
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-utensils"></i> View Train Menu</button>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-location-dot"></i> To Station (Destination)</label>
+                        <select id="station-to" required>
+                            <option value="MMCT" selected>MMCT - Mumbai Central Railway Station</option>
+                            <option value="NDLS">NDLS - New Delhi Railway Station</option>
+                            <option value="BSB">BSB - Varanasi Junction / Cantt</option>
+                            <option value="CDG">CDG - Chandigarh Junction Station</option>
+                            <option value="HWH">HWH - Howrah Junction (Kolkata)</option>
+                            <option value="MAS">MAS - MGR Chennai Central</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-calendar-days"></i> Travel Date</label>
+                        <input type="date" id="travel-date" value="2026-08-28" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-layer-group"></i> Travel Class</label>
+                        <select id="travel-class">
+                            <option value="ALL" selected>All Classes</option>
+                            <option value="1A">First AC (1A)</option>
+                            <option value="2A">Second AC (2A)</option>
+                            <option value="3A">Third AC (3A)</option>
+                            <option value="CC">AC Chair Car (CC)</option>
+                            <option value="SL">Sleeper (SL)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search Trains</button>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: IRCTC E-CATERING MENU GRID -->
-    <section class="section-padding" id="train-food">
+    <!-- SECTION 1: TRAIN SEARCH & SCHEDULE RESULTS -->
+    <section class="section-padding" id="train-booking">
         <div class="container">
             <div class="section-header text-center">
-                <span class="sub-title"><i class="fa-solid fa-utensils"></i> Rail Pantry Menu</span>
-                <h2 class="section-title">Hygienic On-Train Meals Menu</h2>
-                <p class="section-desc">Sealed in leak-proof thermal containers and delivered right to your seat with delivery OTP verification.</p>
+                <span class="sub-title"><i class="fa-solid fa-train"></i> Railway Tickets</span>
+                <h2 class="section-title">Train Search, Date Schedule & Seat Fares</h2>
+                <p class="section-desc">View train schedules, seat availability status (AVAILABLE, RAC, GNWL), berth preferences, and ticket fares.</p>
+            </div>
+
+            <div id="train-results-container" style="display:flex; flex-direction:column; gap:24px;">
+                <!-- Dynamically rendered train cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ORDER MEALS ON TRAIN -->
+    <section class="section-padding bg-alt" id="train-food">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-utensils"></i> Rail Meals</span>
+                <h2 class="section-title">Order Meals Delivered to Your Seat</h2>
+                <p class="section-desc">Order Deluxe Thalis, Biryani, Jain Satvik meals delivered directly to your berth with OTP verification.</p>
             </div>
 
             <div class="grid grid-3" id="food-menu-grid">
@@ -114,32 +157,95 @@
         </div>
     </section>
 
-    <!-- SECTION 3: HOTEL DISCOVERY BY STATE & DISTRICT -->
+    <!-- SECTION 3: DESTINATION HOLIDAY PACKAGES -->
+    <section class="section-padding" id="holiday-packages">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-suitcase-rolling"></i> Travel Packages</span>
+                <h2 class="section-title">Destination Holiday Packages</h2>
+                <p class="section-desc">All-inclusive tour packages combining train travel, hotel stays, guided sightseeing, and meals.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Himachal Snow Peak Package">
+                        <span class="card-badge" style="background:var(--accent);">5 Days / 4 Nights</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-location"><i class="fa-solid fa-location-dot"></i> Manali & Solang Valley, HP</span>
+                        <h3 class="card-title">Manali Snow & Adventure Tour</h3>
+                        <p class="card-desc">Includes Volvo Bus/Train tickets, 4-Star Resort stay, breakfast & dinner, Solang Valley ropeway pass.</p>
+                        <div class="card-footer">
+                            <span class="price-val">₹9,999</span>
+                            <button class="btn btn-primary btn-book-pkg">Book Package</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Goa Beach Resort Package">
+                        <span class="card-badge" style="background:var(--accent);">4 Days / 3 Nights</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-location"><i class="fa-solid fa-location-dot"></i> North & South Goa</span>
+                        <h3 class="card-title">Goa Beach & Cruise Escape</h3>
+                        <p class="card-desc">Includes 4-Star Beach Resort, Mandovi River Sunset Cruise, Watersports pass, and airport/station transfers.</p>
+                        <div class="card-footer">
+                            <span class="price-val">₹12,499</span>
+                            <button class="btn btn-primary btn-book-pkg">Book Package</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=600&q=80" alt="Royal Rajasthan Package">
+                        <span class="card-badge" style="background:var(--accent);">6 Days / 5 Nights</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-location"><i class="fa-solid fa-location-dot"></i> Jaipur & Udaipur, Rajasthan</span>
+                        <h3 class="card-title">Royal Rajasthan Heritage Circuit</h3>
+                        <p class="card-desc">Explore Amer Fort, City Palace, Lake Pichola boat ride, stay in authentic Heritage Havelis.</p>
+                        <div class="card-footer">
+                            <span class="price-val">₹14,999</span>
+                            <button class="btn btn-primary btn-book-pkg">Book Package</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: HOTEL DISCOVERY BY STATE & DISTRICT -->
     <section class="section-padding bg-alt" id="hotel-discovery">
         <div class="container">
             <div class="section-header text-center">
                 <span class="sub-title"><i class="fa-solid fa-hotel"></i> District Hotels</span>
                 <h2 class="section-title" id="hotel-results-title">Available Hotels in Agra, Uttar Pradesh</h2>
-                <p class="section-desc">Filter by State & District to find hotels ranked by AI Recommendation Score.</p>
+                <p class="section-desc">Search hotels across all 28 States, 8 UTs, and 75 UP districts.</p>
             </div>
 
             <div class="hero-search-box" style="max-width:1080px; background:#fff; border:1px solid var(--border-color); margin-bottom:32px;">
                 <form class="search-form active" id="hotel-search-form" style="grid-template-columns: 3fr 3fr auto;">
                     <div class="form-group">
-                        <label><i class="fa-solid fa-map-location-dot"></i> State</label>
+                        <label><i class="fa-solid fa-map-location-dot"></i> Select State</label>
                         <select id="hotel-state-select">
-                            <option value="Uttar Pradesh" selected>Uttar Pradesh (75 Districts)</option>
+                            <option value="Uttar Pradesh" selected>Uttar Pradesh (All 75 Districts)</option>
                             <option value="Himachal Pradesh">Himachal Pradesh</option>
                             <option value="Goa">Goa</option>
                             <option value="Rajasthan">Rajasthan</option>
+                            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label><i class="fa-solid fa-city"></i> District</label>
+                        <label><i class="fa-solid fa-city"></i> Select District</label>
                         <select id="hotel-district-select">
                             <option value="Agra" selected>Agra</option>
                             <option value="Varanasi">Varanasi</option>
                             <option value="Lucknow">Lucknow</option>
+                            <option value="Ayodhya">Ayodhya</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search Hotels</button>
@@ -152,25 +258,30 @@
         </div>
     </section>
 
-    <!-- SECTION 4: TRAIN TICKET BOOKING & PNR STATUS -->
-    <section class="section-padding" id="train-booking">
+    <!-- SECTION 5: 10-DIGIT PNR STATUS CHECKER -->
+    <section class="section-padding" id="pnr-checker">
         <div class="container">
-            <div class="section-header text-center">
-                <span class="sub-title"><i class="fa-solid fa-train"></i> Train Booking</span>
-                <h2 class="section-title">Train Search & PNR Checker</h2>
-                <p class="section-desc">Check live seat availability, waiting list status, and 10-digit PNR status predictor.</p>
-            </div>
+            <div class="calc-wrapper">
+                <div class="calc-info">
+                    <span class="sub-title text-accent"><i class="fa-solid fa-ticket"></i> Live PNR Status</span>
+                    <h2>Check 10-Digit PNR Status & Confirmation Probability</h2>
+                    <p>Enter your 10-digit Indian Railways PNR number to get real-time current status (GNWL, RAC, Available) and confirmation predictions.</p>
+                </div>
 
-            <div class="calc-card" style="max-width:600px; margin:0 auto;">
-                <h3><i class="fa-solid fa-ticket"></i> PNR Status Checker</h3>
-                <form id="pnr-check-form">
-                    <div class="form-group" style="margin-bottom:16px;">
-                        <label>10-Digit PNR Number</label>
-                        <input type="text" id="input-pnr" placeholder="e.g. 2415889910" value="2415889910" required>
+                <div class="calc-card">
+                    <h3><i class="fa-solid fa-magnifying-glass"></i> PNR Status Checker</h3>
+                    <form id="pnr-check-form">
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>10-Digit PNR Number</label>
+                            <input type="text" id="input-pnr" placeholder="e.g. 2415889910" value="2415889910" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-ticket"></i> Check PNR Status</button>
+                    </form>
+
+                    <div id="pnr-output-box" style="margin-top:20px; display:none; background:var(--bg-main); padding:16px; border-radius:var(--radius-md); border-left:4px solid var(--accent);">
+                        <!-- Dynamically populated -->
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-ticket"></i> Check PNR Status</button>
-                </form>
-                <div id="pnr-output-box" style="margin-top:20px; display:none; background:var(--bg-main); padding:16px; border-radius:var(--radius-md); border-left:4px solid var(--accent);"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -180,18 +291,47 @@
         <div class="container footer-grid">
             <div class="footer-col">
                 <a href="index.html" class="logo logo-light">
-                    <span class="logo-mark"><i class="fa-solid fa-utensils"></i></span>
-                    <span class="logo-text">Trip<span>Luxe</span></span>
+                    <span class="logo-mark"><i class="fa-solid fa-train"></i></span>
+                    <span class="logo-text">Rail<span>Ease</span></span>
                 </a>
-                <p class="footer-desc">On-Train Food Delivery Engine & IRCTC E-Catering Super App.</p>
+                <p class="footer-desc">RailEase – Railway Services and Travelling based Platform. Book tickets, order meals on train, and purchase destination holiday packages.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#train-booking" style="color:var(--text-muted);">Train Search</a></li>
+                    <li><a href="#train-food" style="color:var(--text-muted);">Order Meals</a></li>
+                    <li><a href="#holiday-packages" style="color:var(--text-muted);">Holiday Packages</a></li>
+                    <li><a href="#pnr-checker" style="color:var(--text-muted);">PNR Status</a></li>
+                </ul>
             </div>
             <div class="footer-col">
                 <h4>Support</h4>
-                <p>pantry@tripluxe.com</p>
-                <p>+91 1800 111 222</p>
+                <p>support@railease.com</p>
+                <p>+91 1800 111 000</p>
             </div>
         </div>
     </footer>
+
+    <!-- Booking Modals -->
+    <div class="modal-backdrop" id="train-book-modal">
+        <div class="modal-card" style="max-width:540px;">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <h3 style="margin-bottom:16px;"><i class="fa-solid fa-ticket text-accent"></i> Enter Passenger Details</h3>
+            <form id="passenger-book-form">
+                <input type="hidden" id="modal-train-num">
+                <input type="hidden" id="modal-train-name">
+                <input type="hidden" id="modal-class-code">
+                <input type="hidden" id="modal-fare">
+
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Passenger Full Name</label>
+                    <input type="text" id="pass-name" value="Nitin Yadav" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-credit-card"></i> Pay & Issue PNR Ticket</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Food Order Modal -->
     <div class="modal-backdrop" id="food-order-modal">
@@ -211,7 +351,7 @@
                 <div class="form-row" style="margin-bottom:12px;">
                     <div class="form-group">
                         <label>Coach & Seat Number</label>
-                        <input type="text" id="food-modal-seat" placeholder="e.g. Coach B4, Seat 32" value="Coach B4 / Seat 32" required>
+                        <input type="text" id="food-modal-seat" value="Coach B4 / Seat 32" required>
                     </div>
                     <div class="form-group">
                         <label>Delivery Station</label>
@@ -219,7 +359,6 @@
                             <option value="Kanpur Central (CNB)" selected>Kanpur Central (CNB)</option>
                             <option value="Agra Cantt (AGC)">Agra Cantt (AGC)</option>
                             <option value="Varanasi Junction (BSB)">Varanasi Junction (BSB)</option>
-                            <option value="Bhopal Junction (BHO)">Bhopal Junction (BHO)</option>
                         </select>
                     </div>
                 </div>
@@ -227,13 +366,7 @@
                     <label>Passenger Name & Phone</label>
                     <input type="text" id="food-modal-name" value="Nitin Yadav (+919876543210)" required>
                 </div>
-
-                <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
-                    <span>Total Bill Amount:</span>
-                    <strong id="food-modal-fare" style="font-size:1.5rem; color:var(--accent);">₹180</strong>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-bolt"></i> Confirm Food Delivery Order</button>
+                <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-bolt"></i> Confirm Meal Order</button>
             </form>
         </div>
     </div>
